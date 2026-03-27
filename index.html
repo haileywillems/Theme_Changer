@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch To Dark</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+        .container-light{
+            background-color: antiquewhite;
+            color: rgb(50, 33, 4);
+            width: 100vw;
+            height: 100vh;
+            padding: 70px;
+            text-align: center;
+            align-content: center;
+            button{
+                background-color: antiquewhite;
+                border: 1px solid rgb(50, 33, 4);
+                font-size: 25px;
+                padding: 10px;
+                color: rgb(50, 33, 4);
+            }
+        }
+        .container-dark{
+            background-color: rgb(33, 4, 47);
+            color: rgb(216, 176, 236);
+            width: 100vw;
+            height: 100vh;
+            padding: 70px;
+            text-align: center;
+            align-content: center;
+            button{
+                background-color: rgb(33, 4, 47);
+                border: 1px solid rgb(216, 176, 236);
+                font-size: 25px;
+                padding: 10px;
+                color: rgb(216, 176, 236);
+            }
+        }
+        p{
+            font-size: 70px;
+        }
+        cite{
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-light" id="container">
+        <blockquote>
+            <p>"The only way to do great work is to love what you do."</p>
+            <cite>- Steve Jobs</cite>
+            <br>
+            <button onclick="toggle()" id="btn">Switch to Dark</button>
+        </blockquote>
+    </div>
+
+    <script>
+
+        function toggle(){
+            let container = document.getElementById('container')
+            let btn = document.getElementById('btn')
+
+            container.classList.toggle('container-dark')
+            container.classList.toggle('container-light')
+
+            if(container.classList.contains('container-light')){
+                btn.textContent = "Switch to Dark"
+            }else{
+                btn.textContent = "Switch to Light"
+            }
+        }
+    </script>
+</body>
+</html>
